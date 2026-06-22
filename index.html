@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faustino Cedeno Berroa - Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #0d1117; color: #ffffff; }
+        header { background: #161b22; padding: 40px; text-align: center; }
+        header h1 { font-size: 2.5em; color: #58a6ff; }
+        header p { color: #8b949e; margin-top: 10px; }
+        .section { padding: 40px; max-width: 900px; margin: auto; }
+        h2 { color: #58a6ff; margin-bottom: 20px; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+        .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill { background: #21262d; padding: 8px 16px; border-radius: 20px; color: #58a6ff; }
+        .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 20px; }
+        .card h3 { color: #58a6ff; margin-bottom: 10px; }
+        .card p { color: #8b949e; font-size: 0.9em; }
+        .card a { display: inline-block; margin-top: 15px; color: #58a6ff; text-decoration: none; }
+        .contact { text-align: center; padding: 40px; background: #161b22; }
+        .contact a { color: #58a6ff; margin: 0 15px; text-decoration: none; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Faustino Cedeno Berroa</h1>
+    <p>🎓 Software Engineering Student | 🇩🇴 Santo Domingo, Dominican Republic</p>
+    <p>💻 Python Developer | CS50P Graduate</p>
+</header>
+
+<div class="section">
+    <h2>About Me</h2>
+    <p>I am a Software Engineering student from the Dominican Republic, passionate about Python development and building practical solutions. I recently completed Harvard's CS50P course and I am looking for remote opportunities to grow professionally.</p>
+</div>
+
+<div class="section">
+    <h2>Skills</h2>
+    <div class="skills">
+        <span class="skill">Python</span>
+        <span class="skill">Git & GitHub</span>
+        <span class="skill">REST APIs</span>
+        <span class="skill">pytest</span>
+        <span class="skill">CSV Files</span>
+        <span class="skill">Problem Solving</span>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>💱 Currency Converter</h3>
+            <p>A real-time currency converter built in Python using an external API. Saves conversion history to a CSV file with automated tests using pytest.</p>
+            <a href="https://github.com/tino0809/project" target="_blank">View on GitHub →</a>
+        </div>
+        <div class="card">
+            <h3>📚 CS50P Problem Sets</h3>
+            <p>Collection of Python programs developed during Harvard's CS50P course covering functions, libraries, file I/O, regular expressions and OOP.</p>
+            <a href="https://github.com/tino0809" target="_blank">View on GitHub →</a>
+        </div>
+    </div>
+</div>
+
+<div class="contact">
+    <h2 style="color:#58a6ff; margin-bottom:20px;">Contact Me</h2>
+    <a href="mailto:fcedenob1@gmail.com">📧 Email</a>
+    <a href="https://github.com/tino0809" target="_blank">💻 GitHub</a>
+    <a href="https://linkedin.com/in/TU-USUARIO" target="_blank">💼 LinkedIn</a>
+</div>
+
+</body>
+</html>
