@@ -1,75 +1,479 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faustino Cedeno Berroa - Portfolio</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #0d1117; color: #ffffff; }
-        header { background: #161b22; padding: 40px; text-align: center; }
-        header h1 { font-size: 2.5em; color: #58a6ff; }
-        header p { color: #8b949e; margin-top: 10px; }
-        .section { padding: 40px; max-width: 900px; margin: auto; }
-        h2 { color: #58a6ff; margin-bottom: 20px; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
-        .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-        .skill { background: #21262d; padding: 8px 16px; border-radius: 20px; color: #58a6ff; }
-        .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 20px; }
-        .card h3 { color: #58a6ff; margin-bottom: 10px; }
-        .card p { color: #8b949e; font-size: 0.9em; }
-        .card a { display: inline-block; margin-top: 15px; color: #58a6ff; text-decoration: none; }
-        .contact { text-align: center; padding: 40px; background: #161b22; }
-        .contact a { color: #58a6ff; margin: 0 15px; text-decoration: none; font-size: 1.1em; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faustino Cedeño — Python Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2e;
+      --accent: #7c6af7;
+      --accent2: #4ecca3;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --card: #0f0f1a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 2rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 6rem 2rem 4rem;
+      max-width: 1000px; margin: 0 auto;
+      position: relative;
+    }
+    .hero-content { max-width: 680px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent2);
+      background: rgba(78,204,163,0.08);
+      border: 1px solid rgba(78,204,163,0.2);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+    }
+    h1 span { color: var(--accent); }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+    }
+    .btn-primary:hover { background: #6a59e0; transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* GRID BG */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: 
+        linear-gradient(rgba(124,106,247,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,106,247,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-text p strong { color: var(--text); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .skill-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: border-color 0.2s;
+    }
+    .skill-chip:hover { border-color: var(--accent); }
+    .skill-chip span { font-size: 1rem; }
+
+    /* CERT */
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex; align-items: center; gap: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+      max-width: 600px;
+    }
+    .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .cert-icon {
+      width: 56px; height: 56px;
+      background: rgba(124,106,247,0.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .cert-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; }
+    .cert-sub { color: var(--muted); font-size: 0.85rem; }
+    .cert-badge {
+      margin-left: auto;
+      background: rgba(78,204,163,0.1);
+      color: var(--accent2);
+      border: 1px solid rgba(78,204,163,0.25);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .project-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+    .project-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.6; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag {
+      background: rgba(124,106,247,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(124,106,247,0.2);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-family: 'Space Mono', monospace;
+    }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 1rem;
+      color: var(--accent2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: center;
+    }
+    .contact-box h3 { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .contact-box { padding: 2rem 1.5rem; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <h1>Faustino Cedeno Berroa</h1>
-    <p>🎓 Software Engineering Student | 🇩🇴 Santo Domingo, Dominican Republic</p>
-    <p>💻 Python Developer | CS50P Graduate</p>
-</header>
+<nav>
+  <div class="nav-logo">tino0809</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-<div class="section">
-    <h2>About Me</h2>
-    <p>I am a Software Engineering student from the Dominican Republic, passionate about Python development and building practical solutions. I recently completed Harvard's CS50P course and I am looking for remote opportunities to grow professionally.</p>
-</div>
-
-<div class="section">
-    <h2>Skills</h2>
-    <div class="skills">
-        <span class="skill">Python</span>
-        <span class="skill">Git & GitHub</span>
-        <span class="skill">REST APIs</span>
-        <span class="skill">pytest</span>
-        <span class="skill">CSV Files</span>
-        <span class="skill">Problem Solving</span>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Available for freelance & remote work</div>
+    <h1>Hi, I'm <span>Faustino</span>.<br/>Python Developer.</h1>
+    <p class="hero-desc">
+      Software Engineering student from the Dominican Republic 🇩🇴. 
+      CS50P certified. I build clean, functional Python solutions — 
+      automation, scripting, and web backends.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">View my work →</a>
+      <a href="https://github.com/tino0809" target="_blank" class="btn btn-secondary">GitHub ↗</a>
     </div>
+  </div>
 </div>
 
-<div class="section">
-    <h2>Projects</h2>
-    <div class="projects">
-        <div class="card">
-            <h3>💱 Currency Converter</h3>
-            <p>A real-time currency converter built in Python using an external API. Saves conversion history to a CSV file with automated tests using pytest.</p>
-            <a href="https://github.com/tino0809/project" target="_blank">View on GitHub →</a>
-        </div>
-        <div class="card">
-            <h3>📚 CS50P Problem Sets</h3>
-            <p>Collection of Python programs developed during Harvard's CS50P course covering functions, libraries, file I/O, regular expressions and OOP.</p>
-            <a href="https://github.com/tino0809" target="_blank">View on GitHub →</a>
-        </div>
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About me</p>
+  <h2>Developer in progress,<br/>results already.</h2>
+  <p class="section-desc">Who I am and what I bring to the table.</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Faustino Cedeño Berroa</strong>, a Computer Systems Engineering student with a passion for writing Python code that actually solves problems.</p>
+      <p>I completed Harvard's <strong>CS50P</strong> — 8 weeks of intensive Python covering OOP, file I/O, regex, APIs, and test-driven development with pytest. I'm now focused on expanding into web development and automation.</p>
+      <p>I'm looking for my first remote opportunity where I can contribute, grow fast, and deliver real value.</p>
     </div>
-</div>
+    <div>
+      <div class="skills-grid">
+        <div class="skill-chip"><span>🐍</span> Python</div>
+        <div class="skill-chip"><span>🧪</span> Pytest</div>
+        <div class="skill-chip"><span>📁</span> File I/O</div>
+        <div class="skill-chip"><span>🔤</span> Regex</div>
+        <div class="skill-chip"><span>🗃️</span> SQL</div>
+        <div class="skill-chip"><span>🌐</span> HTML/CSS</div>
+        <div class="skill-chip"><span>🔧</span> Git & GitHub</div>
+        <div class="skill-chip"><span>📦</span> OOP</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="contact">
-    <h2 style="color:#58a6ff; margin-bottom:20px;">Contact Me</h2>
-    <a href="mailto:fcedenob1@gmail.com">📧 Email</a>
-    <a href="https://github.com/tino0809" target="_blank">💻 GitHub</a>
-    <a href="https://linkedin.com/in/TU-USUARIO" target="_blank">💼 LinkedIn</a>
-</div>
+<hr class="divider"/>
+
+<!-- CERT -->
+<section id="cert">
+  <p class="section-label">Certification</p>
+  <h2>Harvard verified.</h2>
+  <p class="section-desc">Completed with distinction.</p>
+  <div class="cert-card">
+    <div class="cert-icon">🏆</div>
+    <div>
+      <div class="cert-title">CS50P — Introduction to Programming with Python</div>
+      <div class="cert-sub">Harvard University / edX · 2026</div>
+    </div>
+    <div class="cert-badge">✓ Certified</div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Projects</p>
+  <h2>Things I've built.</h2>
+  <p class="section-desc">Problem sets and personal projects — real code, real logic.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🏦</div>
+      <div class="project-title">Bank Account Validator</div>
+      <div class="project-desc">Validates user input for bank-related forms using conditional logic and input sanitization in Python.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Conditionals</span>
+      </div>
+      <a href="https://github.com/tino0809" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🧮</div>
+      <div class="project-title">Fuel Calculator</div>
+      <div class="project-desc">Calculates fuel levels from fractions and outputs clean percentage readings with input validation.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Exceptions</span>
+      </div>
+      <a href="https://github.com/tino0809" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🎮</div>
+      <div class="project-title">Number Guessing Game</div>
+      <div class="project-desc">Interactive CLI game with randomness, loop logic, and user feedback built with Python.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Random</span><span class="tag">Loops</span>
+      </div>
+      <a href="https://github.com/tino0809" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🛒</div>
+      <div class="project-title">Grocery List Tool</div>
+      <div class="project-desc">Processes user input to build a clean, sorted grocery list. Demonstrates file handling and dictionaries.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Dicts</span><span class="tag">Sorting</span>
+      </div>
+      <a href="https://github.com/tino0809" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🍕</div>
+      <div class="project-title">Meal Time Classifier</div>
+      <div class="project-desc">Classifies time of day as breakfast, lunch, or dinner using datetime parsing and conditionals.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Datetime</span>
+      </div>
+      <a href="https://github.com/tino0809" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🔤</div>
+      <div class="project-title">Camel Case Converter</div>
+      <div class="project-desc">Converts variable names between camelCase and snake_case. Demonstrates string manipulation and regex.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Strings</span><span class="tag">Regex</span>
+      </div>
+      <a href="https://github.com/tino0809" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <h3>Let's work together.</h3>
+    <p>Open to remote freelance projects, junior roles, and collaborations.<br/>I respond within 24 hours.</p>
+    <div class="contact-links">
+      <a href="https://github.com/tino0809" target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:tino0809@gmail.com" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Email me
+      </a>
+      <a href="https://linkedin.com/in/faustino-cedeño" target="_blank" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with HTML & CSS · Faustino Cedeño Berroa © 2026
+</footer>
 
 </body>
 </html>
